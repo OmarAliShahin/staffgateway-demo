@@ -1,0 +1,9 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- Figma 145:463509 ("auth-badge" > chart): badge outline + check, composed at their Figma offsets. -->
+<g transform="translate(3.4667 4.8)">
+<path d="M28.5333 1.86667L34.9333 5.86667L42.4 5.06667L45.3333 12L52.2667 14.9333L51.4667 22.4L55.2 28.5333L51.4667 34.9333L52.2667 42.4L45.3333 45.3333L42.4 52.2667L34.9333 51.4667L28.5333 55.2L22.1333 51.4667L14.6667 52.2667L11.7333 45.3333L4.8 42.4L5.6 34.9333L1.86667 28.5333L5.6 22.1333L4.8 14.6667L11.7333 11.7333L14.6667 4.8L22.1333 5.6L28.5333 1.86667Z" stroke-width="3.73333" stroke-linecap="round" stroke-linejoin="round" stroke="#0E5BBC"/>
+</g>
+<g transform="translate(20.8 24.8)">
+<path d="M1.86667 8.53333L8.53333 15.2L21.8667 1.86667" stroke-width="3.73333" stroke-linecap="round" stroke-linejoin="round" stroke="#0E5BBC"/>
+</g>
+</svg>

@@ -1,12 +1,27 @@
 import * as React from "react"
 
+import alert20 from "@/assets/icons/alert-20.svg"
+import arrowLeft18 from "@/assets/icons/arrow-left-18.svg"
+import arrowRight18 from "@/assets/icons/arrow-right-18.svg"
+import check14 from "@/assets/icons/check-14.svg"
+import checkCircle20 from "@/assets/icons/check-circle-20.svg"
+import checkCircle24 from "@/assets/icons/check-circle-24.svg"
 import chevronDown16 from "@/assets/icons/chevron-down-16.svg"
+import circle18 from "@/assets/icons/circle-18.svg"
 import eye20 from "@/assets/icons/eye-20.svg"
+import globe24 from "@/assets/icons/globe-24.svg"
+import info16 from "@/assets/icons/info-16.svg"
+import info20 from "@/assets/icons/info-20.svg"
+import key20 from "@/assets/icons/key-20.svg"
 import mail20 from "@/assets/icons/mail-20.svg"
 import plus16 from "@/assets/icons/plus-16.svg"
 import plus18 from "@/assets/icons/plus-18.svg"
+import refresh16 from "@/assets/icons/refresh-16.svg"
 import trash16 from "@/assets/icons/trash-16.svg"
 import trash18 from "@/assets/icons/trash-18.svg"
+import user20 from "@/assets/icons/user-20.svg"
+import xCircle20 from "@/assets/icons/x-circle-20.svg"
+import xCircle24 from "@/assets/icons/x-circle-24.svg"
 import { cn } from "@/lib/utils"
 
 /**
@@ -23,10 +38,22 @@ const icons = {
   mail: { 20: mail20 },
   eye: { 20: eye20 },
   "chevron-down": { 16: chevronDown16 },
+  "arrow-left": { 18: arrowLeft18 },
+  "arrow-right": { 18: arrowRight18 },
+  user: { 20: user20 },
+  key: { 20: key20 },
+  globe: { 24: globe24 },
+  refresh: { 16: refresh16 },
+  info: { 16: info16, 20: info20 },
+  alert: { 20: alert20 },
+  check: { 14: check14 },
+  circle: { 18: circle18 },
+  "check-circle": { 20: checkCircle20, 24: checkCircle24 },
+  "x-circle": { 20: xCircle20, 24: xCircle24 },
 } as const
 
 type IconName = keyof typeof icons
-type IconSize = 16 | 18 | 20
+type IconSize = 14 | 16 | 18 | 20 | 24
 
 function pickSource(name: IconName, size: IconSize) {
   const sources = icons[name] as Partial<Record<IconSize, string>>

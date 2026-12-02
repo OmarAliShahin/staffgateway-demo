@@ -135,6 +135,40 @@ A page:
 It doesn't fetch, map, or hold business logic. Filters and pagination that should
 survive refresh or sharing live in **URL search params**, not `useState`.
 
+### 4.4 Responsive design (required)
+
+Every component and view must work from **360px phone width up to wide desktop**:
+no horizontal page scroll, no clipped content, and tap targets at least 32px.
+
+- Build mobile-first: base classes are the phone layout, then add `sm:` / `md:` / `lg:` / `xl:` on top.
+- Use the layout tokens that already switch for mobile (`px-page-mobile md:px-page`, `p-card-mobile md:p-card`).
+- Grids collapse to one column on phones (`grid-cols-1 sm:grid-cols-2 …`). Action rows use `flex-wrap`.
+- Phone browser chrome (URL bar, Safari's floating toolbar, home indicator) can cover the screen edges:
+  - Use `dvh` units (`h-dvh`, `min-h-dvh`, `max-h-[92dvh]`), never `vh` / `h-screen`.
+  - Anything pinned to the bottom (panel footers, bottom sheets, mobile action bars) uses `pb-safe`
+    (defined in `index.css`; 16px on desktop, plus the safe-area inset on phones).
+    Don't hand-write `env(safe-area-inset-*)` in components.
+  - Keep `viewport-fit=cover` in `index.html`; without it the safe-area inset is always 0.
+  - DevTools device mode doesn't draw browser chrome. Check bottom-pinned UI on a real phone (`npm run dev:host`).
+- Check every screen you build at 360, 768 and 1280 widths before reporting it done.
+
+**When a view could take more than one shape on some screen size** (e.g. side panel
+vs bottom sheet on mobile, table vs cards, tabs vs dropdown), don't pick one yourself:
+
+1. Build each reasonable option (2–3, no more) in the component.
+2. Register the choice in `DEV_CHOICES` in `src/dev/dev-variants.tsx` and read it with
+   `useDevVariant("<id>")`. The owner switches options with the dev-only
+   "Design options" bar (`<DevVariantBar />` in `App.tsx`, bottom corner, rendered only
+   when `import.meta.env.DEV`). If the file doesn't exist (it's deleted whenever no
+   choices are open), create it: a `DEV_CHOICES` map `{ id: { label, options } }`
+   with the first option as default, a `useDevVariant(id)` hook backed by
+   `localStorage` + `useSyncExternalStore`, and the floating bar.
+3. Tell the owner which choice is waiting and what each option looks like.
+4. **Once the owner decides**, keep only the chosen option: delete the other branches,
+   the `useDevVariant` call and the `DEV_CHOICES` entry. When `DEV_CHOICES` is empty,
+   delete `src/dev/dev-variants.tsx` and `<DevVariantBar />` in `App.tsx`.
+   A decided choice must never stay behind a dev switch.
+
 ---
 
 ## 5. Data layer (TanStack Query)
@@ -434,6 +468,7 @@ Before reporting a task done, check each of these:
 - [ ] Mutation hooks contain no toast / navigate / close logic.
 - [ ] Loading, error, and empty states are handled.
 - [ ] No hardcoded user-facing strings. RTL uses logical utilities.
+- [ ] Responsive at 360 / 768 / 1280 (§4.4). Open shape choices are in the dev picker; decided ones are cleaned out.
 - [ ] No `any`, no `console.log`, no unused imports.
 - [ ] You reused existing `ui/` and `shared/` components instead of creating near-duplicates.
 - [ ] `tsc` and `eslint` pass.

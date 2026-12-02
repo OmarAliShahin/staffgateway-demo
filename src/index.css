@@ -45,6 +45,15 @@
   --scrim: rgb(11 19 36 / 0.35);
   --card-section: #ffffff;
   --section-bg: rgb(238 241 246 / 0.55);
+  --accent-soft: #e3edfb;
+
+  /* logo + auth illustration (Figma color/logo/*, color/illustration/*, gradient/auth-top) */
+  --logo-symbol: #0e5bbc;
+  --logo-wordmark: #00347c;
+  --auth-top: #d9e8f7;
+  --illustration-wave-1: #dceeff;
+  --illustration-wave-2: #bcddff;
+  --illustration-wave-3: #90c3ff;
 
   /* status */
   --success: #15803d;
@@ -81,6 +90,7 @@
 
   /* typography: Arabic must never be letter-spaced */
   --title-tracking: -0.01em;
+  --display-tracking: -0.02em;
 
   /* shadcn base radius (= field radius) */
   --radius: 14px;
@@ -116,6 +126,15 @@
   --scrim: rgb(0 0 0 / 0.55);
   --card-section: rgb(255 255 255 / 0.04);
   --section-bg: rgb(255 255 255 / 0.02);
+  --accent-soft: rgb(46 111 208 / 0.2);
+
+  /* logo + auth illustration */
+  --logo-symbol: #ffffff;
+  --logo-wordmark: #ffffff;
+  --auth-top: #121b28;
+  --illustration-wave-1: #16294a;
+  --illustration-wave-2: #1b355e;
+  --illustration-wave-3: #234a80;
 
   /* status */
   --success: #6ee7a0;
@@ -151,6 +170,7 @@
 
 :lang(ar) {
   --title-tracking: 0;
+  --display-tracking: 0;
 }
 
 @theme inline {
@@ -188,6 +208,13 @@
   --color-scrim: var(--scrim);
   --color-card-section: var(--card-section);
   --color-section-bg: var(--section-bg);
+  --color-accent-soft: var(--accent-soft);
+  --color-logo-symbol: var(--logo-symbol);
+  --color-logo-wordmark: var(--logo-wordmark);
+  --color-auth-top: var(--auth-top);
+  --color-illustration-wave-1: var(--illustration-wave-1);
+  --color-illustration-wave-2: var(--illustration-wave-2);
+  --color-illustration-wave-3: var(--illustration-wave-3);
 
   /* status */
   --color-success: var(--success);
@@ -260,6 +287,11 @@
   --font-weight-semibold: 600;
 
   /* Figma text styles (Glass/*) */
+  /* Auth display title (Figma: Outfit Light 44 / 1.1, -0.88px) */
+  --text-display: 44px;
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: var(--display-tracking);
+  --text-display--font-weight: 300;
   --text-section-title: 22px;
   --text-section-title--line-height: 1.3;
   --text-section-title--letter-spacing: var(--title-tracking);
@@ -290,6 +322,11 @@
   --spacing-card-mobile: 18px;
   --spacing-section: 52px;
   --spacing-grid-gap: 16px;
+  /* auth: start inset of the sign-in column on desktop (Figma 133 at 1440) */
+  --spacing-auth-inset: 133px;
+
+  /* auth card column width (Figma 440) -> max-w-auth */
+  --container-auth: 440px;
 
   /* radius */
   --radius-card: 22px;
@@ -315,6 +352,14 @@
   --shadow-lift: 0 12px 32px rgb(var(--shadow-color) / 0.14);
   --shadow-section-card: 0 1px 3px rgb(var(--shadow-color) / 0.08);
   --drop-shadow-primary-glow: 0 9px 6px rgb(var(--glow-color) / 0.3);
+}
+
+/* Phone browser chrome: anything pinned to the bottom of the screen (panel
+   footers, bottom sheets, mobile action bars) uses pb-safe so it clears the
+   home indicator and floating browser toolbars. env() is 0 on desktop, so
+   there it's a plain 16px. Needs viewport-fit=cover in index.html. */
+@utility pb-safe {
+  padding-bottom: calc(--spacing(4) + env(safe-area-inset-bottom, 0px));
 }
 
 @layer base {
